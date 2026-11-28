@@ -39,16 +39,13 @@ class UrlUrl(models.Model):
         default="global",
         required=True,
     )
-    lang_id = fields.Many2one("res.lang", string="Lang", index=True, required=True)
+    lang_id = fields.Many2one("res.lang", index=True, required=True)
     need_refresh = fields.Boolean()
 
-    _sql_constraints = [
-        (
-            "unique_key_per_referential_per_lang",
-            "unique(key, referential, lang_id)",
-            "Already exists in database",
-        )
-    ]
+    _unique_key_per_referential_per_lang = models.Constraint(
+        "unique(key, referential, lang_id)",
+        "Already exists in database",
+    )
 
     def init(self):
         self.env.cr.execute(

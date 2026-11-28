@@ -66,8 +66,8 @@ class AbstractUrl(models.AbstractModel):
     @api.depends("url_ids")
     @api.depends_context("lang", "referential")
     def _compute_url_key(self):
-        referential = self._context.get("referential", "global")
-        lang = self._context.get("lang", "en_US")
+        referential = self.env.context.get("referential", "global")
+        lang = self.env.context.get("lang", "en_US")
         for record in self:
             record.url_key = record._get_main_url(referential, lang).key
             record.redirect_url_key = record._get_redirect_urls(
@@ -190,9 +190,7 @@ class AbstractUrl(models.AbstractModel):
                         "- Model name: %(model_name)s\n"
                         "- Record ID: %(record_id)s\n"
                         "- Url Key: %(url_key)s\n"
-                        "- Url ID: %(url_id)s"
-                    )
-                    % dict(
+                        "- Url ID: %(url_id)s",
                         model_name=existing_url.res_model,
                         record_id=existing_url.res_id,
                         url_key=existing_url.key,
