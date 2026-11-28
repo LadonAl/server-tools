@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <record model="res.groups" id="group_edit_url">
+    <record id="group_edit_url" model="res.groups">
         <field name="name">Edit url</field>
         <field
             name="user_ids"
