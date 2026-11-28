@@ -2,21 +2,27 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from unittest import mock
 
-from odoo_test_helper import FakeModelLoader
-
 from odoo.exceptions import UserError
+from odoo.orm.model_classes import add_to_registry
 from odoo.tests import TransactionCase
 
 
-class TestAbstractUrl(TransactionCase, FakeModelLoader):
-    def setUp(self):
-        super().setUp()
-        self.loader = FakeModelLoader(self.env, self.__module__)
-        self.loader.backup_registry()
+class TestAbstractUrl(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
         from .models import FakeCateg, FakeProduct
 
-        self.loader.update_registry([FakeProduct, FakeCateg])
+        names = ["fake.categ", "fake.product"]
+        add_to_registry(cls.registry, FakeCateg)
+        add_to_registry(cls.registry, FakeProduct)
+        cls.registry._setup_models__(cls.env.cr, names)
+        cls.registry.init_models(cls.env.cr, names, {"models_to_check": True})
+        for name in names:
+            cls.addClassCleanup(cls.registry.__delitem__, name)
 
+    def setUp(self):
+        super().setUp()
         self.lang_en = self.env.ref("base.lang_en")
         self.lang_fr = self.env.ref("base.lang_fr")
         self.lang_fr.active = True
@@ -30,10 +36,6 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
     def _expect_url_for_lang(self, lang, url_key):
         self.assertEqual(self.product._get_main_url("global", lang).key, url_key)
         self.assertEqual(self.product.with_context(lang=lang).url_key, url_key)
-
-    def tearDown(self):
-        self.loader.restore_registry()
-        super().tearDown()
 
     def test_update_url_key(self):
         self.product._update_url_key("global", "en_US")
@@ -157,12 +159,13 @@ class TestAbstractUrl(TransactionCase, FakeModelLoader):
             mocked_write.assert_called_once()
 
     def test_update_url_key_not_existing(self):
+        partner = self.env["res.partner"].create({"name": "Partner"})
         self.env["url.url"].create(
             {
                 "manual": True,
                 "key": "my-product",
                 "lang_id": self.lang_en.id,
-                "res_id": self.env.ref("base.partner_demo").id,
+                "res_id": partner.id,
                 "res_model": "res.partner",
                 "referential": "global",
             }

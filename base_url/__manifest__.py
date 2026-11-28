@@ -5,7 +5,7 @@
 
 {
     "name": "Base Url",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "tools",
     "license": "AGPL-3",
     "summary": "Abstract module/mixin to manage clean url on odoo record",
