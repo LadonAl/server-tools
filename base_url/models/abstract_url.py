@@ -17,7 +17,7 @@ _logger = logging.getLogger(__name__)
 SMART_BUTTON = """
 <button class="oe_stat_button"
        name="open_url"
-       icon="fa-list-ul"
+       icon="format_list_bulleted"
        type="object">
        <div class="o_field_widget o_stat_info">
             <span class="o_stat_value"><field name="count_url"/></span>

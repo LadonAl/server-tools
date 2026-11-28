@@ -5,7 +5,7 @@
 
 {
     "name": "Base Url",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "tools",
     "license": "AGPL-3",
     "summary": "Abstract module/mixin to manage clean url on odoo record",
@@ -16,7 +16,7 @@
     "data": [
         "views/url_view.xml",
         "security/res_groups.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
     ],
     "installable": True,
 }
